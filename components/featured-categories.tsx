@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { unsplashImageUrl } from '@/lib/unsplash'
 
 const categories = [
-  { name: 'Women', href: '#women', photoId: 'photo-1539109136881-3be0616acf4b' },
-  { name: 'Men', href: '#men', photoId: 'photo-1576566588028-4147f3842f27' },
-  { name: 'Accessories', href: '#accessories', photoId: 'photo-1483985988355-763728e1935b' },
+  { name: 'Women', href: '/shop', photoId: 'photo-1539109136881-3be0616acf4b' },
+  { name: 'Men', href: '/shop', photoId: 'photo-1576566588028-4147f3842f27' },
+  { name: 'Accessories', href: '/shop', photoId: 'photo-1483985988355-763728e1935b' },
 ]
 
 export function FeaturedCategories() {

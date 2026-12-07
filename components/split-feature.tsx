@@ -1,7 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { unsplashImageUrl } from '@/lib/unsplash'
+import { cn } from '@/lib/utils'
 
 const outlineButtonClassName =
   'h-12 rounded-[3px] border-foreground bg-transparent px-9 text-sm tracking-[0.2em] text-foreground uppercase transition-colors duration-300 ease-in-out hover:bg-foreground hover:text-background'
@@ -33,9 +35,12 @@ export function SplitFeature() {
         <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
           {'Each piece is cut in small runs from full-grain leather and natural fibers, then finished by hand in partner workshops. We design for the wardrobe you already own.'}
         </p>
-        <Button variant="outline" size="lg" className={outlineButtonClassName}>
+        <Link
+          href="/shop"
+          className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), outlineButtonClassName)}
+        >
           Discover the Process
-        </Button>
+        </Link>
       </div>
     </section>
   )

@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const HERO_IMAGE_SRC =
   'https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=2400&q=80'
@@ -46,12 +48,18 @@ export function HeroSection() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 motion-safe:animate-[rise-in_1.2s_cubic-bezier(0.22,1,0.36,1)_0.65s_both] sm:flex-row sm:gap-4">
-            <Button size="lg" className={primaryButtonClassName}>
+            <Link href="/shop" className={cn(buttonVariants({ size: 'lg' }), primaryButtonClassName)}>
               Shop Collection
-            </Button>
-            <Button variant="outline" size="lg" className={secondaryButtonClassName}>
+            </Link>
+            <Link
+              href="/shop"
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'lg' }),
+                secondaryButtonClassName,
+              )}
+            >
               Explore Lookbook
-            </Button>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,59 +1,20 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { COLOR_HEX, products } from '@/lib/products'
+import { formatPrice } from '@/lib/shop'
 import { unsplashImageUrl } from '@/lib/unsplash'
 
-type Swatch = { name: string; hex: string }
-
-const products: {
-  name: string
-  price: string
-  photoId: string
-  hoverPhotoId: string
-  swatches: Swatch[]
-}[] = [
-  {
-    name: 'Linen Column Dress',
-    price: '$240',
-    photoId: 'photo-1490481651871-ab68de25d43d',
-    hoverPhotoId: 'photo-1515886657613-9f3515b0c78f',
-    swatches: [
-      { name: 'Oat', hex: '#E7E2DA' },
-      { name: 'Ink', hex: '#111111' },
-    ],
-  },
-  {
-    name: 'Brushed Wool Coat',
-    price: '$690',
-    photoId: 'photo-1496747611176-843222e1e57c',
-    hoverPhotoId: 'photo-1617137968427-85924c800a22',
-    swatches: [
-      { name: 'Stone', hex: '#6E6A63' },
-      { name: 'Sand', hex: '#C9B8A3' },
-    ],
-  },
-  {
-    name: 'Ribbed Knit Crewneck',
-    price: '$160',
-    photoId: 'photo-1521572163474-6864f9cf17ab',
-    hoverPhotoId: 'photo-1523381210434-271e8be1f52b',
-    swatches: [
-      { name: 'Oat', hex: '#E7E2DA' },
-      { name: 'Stone', hex: '#6E6A63' },
-      { name: 'Ink', hex: '#111111' },
-    ],
-  },
-  {
-    name: 'Open-Weave Poncho',
-    price: '$184',
-    photoId: 'photo-1434389677669-e08b4cac3105',
-    hoverPhotoId: 'photo-1594633312681-425c7b97ccd1',
-    swatches: [
-      { name: 'Oat', hex: '#E7E2DA' },
-      { name: 'Sand', hex: '#C9B8A3' },
-    ],
-  },
+const newArrivalIds = [
+  'linen-column-dress',
+  'belted-wool-coat',
+  'ribbed-knit-crewneck',
+  'open-weave-poncho',
 ]
+
+const newArrivalProducts = newArrivalIds
+  .map((id) => products.find((product) => product.id === id))
+  .filter((product): product is (typeof products)[number] => Boolean(product))
 
 const productImageSizes = '(min-width: 768px) 25vw, 50vw'
 
@@ -75,7 +36,7 @@ export function NewArrivals() {
           </h2>
         </div>
         <Link
-          href="#shop"
+          href="/shop"
           className="relative shrink-0 pb-1 text-sm tracking-[0.2em] text-foreground uppercase after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-foreground after:transition-transform after:duration-300 after:ease-in-out hover:after:origin-left hover:after:scale-x-100"
         >
           View all
@@ -83,9 +44,9 @@ export function NewArrivals() {
       </div>
 
       <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-16 md:grid-cols-4 md:gap-x-6">
-        {products.map((product) => (
-          <li key={product.name}>
-            <Link href="#shop" className="group block">
+        {newArrivalProducts.map((product) => (
+          <li key={product.id}>
+            <Link href={`/shop/${product.id}`} className="group block">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-muted">
                 <Image
                   src={unsplashImageUrl(product.photoId, 800)}
@@ -104,17 +65,17 @@ export function NewArrivals() {
               </div>
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <h3 className="text-sm tracking-[0.02em] text-foreground">{product.name}</h3>
-                <p className="text-sm text-muted-foreground">{product.price}</p>
+                <p className="text-sm text-muted-foreground">{formatPrice(product.price)}</p>
               </div>
             </Link>
             <ul aria-label="Available colors" className="mt-3 flex gap-2">
-              {product.swatches.map((swatch) => (
+              {product.colors.map((color) => (
                 <li
-                  key={swatch.name}
+                  key={color}
                   className="size-3 rounded-full border border-border"
-                  style={{ backgroundColor: swatch.hex }}
+                  style={{ backgroundColor: COLOR_HEX[color] }}
                 >
-                  <span className="sr-only">{swatch.name}</span>
+                  <span className="sr-only">{color}</span>
                 </li>
               ))}
             </ul>

@@ -38,7 +38,7 @@ export function MobileMenu() {
         <nav aria-label="Mobile" className="flex-1 px-6 py-4">
           <ul className="flex flex-col">
             {primaryNavigation.map((item) => (
-              <li key={item.href} className="border-b border-border">
+              <li key={item.label} className="border-b border-border">
                 <SheetClose
                   nativeButton={false}
                   render={
@@ -56,12 +56,17 @@ export function MobileMenu() {
         </nav>
 
         <div className="border-t border-border px-6 py-6">
-          <Link
-            href="#account"
-            className="text-sm tracking-[0.2em] text-foreground uppercase transition-colors duration-300 ease-in-out hover:text-muted-foreground"
+          <SheetClose
+            nativeButton={false}
+            render={
+              <Link
+                href="/shop"
+                className="text-sm tracking-[0.2em] text-foreground uppercase transition-colors duration-300 ease-in-out hover:text-muted-foreground"
+              />
+            }
           >
             Account
-          </Link>
+          </SheetClose>
         </div>
       </SheetContent>
     </Sheet>

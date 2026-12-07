@@ -42,7 +42,7 @@ export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-8">
               {primaryNavigation.map((item) => (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link href={item.href} className={navLinkClassName}>
                     {item.label}
                   </Link>
